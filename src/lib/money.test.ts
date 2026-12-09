@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, test } from "vitest";
+import { CATALOG } from "../data/catalog";
 import { formatCents, parsePrice } from "./money";
 
 describe("parsePrice", () => {
@@ -13,6 +14,12 @@ describe("parsePrice", () => {
     expect(() => parsePrice("")).toThrow();
     expect(() => parsePrice("abc")).toThrow();
     expect(() => parsePrice("-1")).toThrow();
+  });
+
+  test("should round-trip every catalog price", () => {
+    for (const product of CATALOG) {
+      expect(formatCents(parsePrice(product.price))).toBe(product.price);
+    }
   });
 });
 
