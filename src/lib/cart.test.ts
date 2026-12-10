@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, test } from "vitest";
 import { addToCart, cartTotals, SHIPPING_CENTS, setQuantity } from "./cart";
 
 const snake = { productId: "house-snake", name: "Snake Plant", unitCents: 2400 };
@@ -28,6 +28,15 @@ describe("cartTotals", () => {
     expect(totals.shipping).toBe(SHIPPING_CENTS);
     expect(totals.tax).toBe(288);
     expect(totals.total).toBe(4800 + SHIPPING_CENTS + 288);
+  });
+
+  test("should subtotal corrected cent values", () => {
+    const seeds = { productId: "seed-petunia", name: "Petunia Seed Packet", unitCents: 115 };
+    const totals = cartTotals(addToCart([], seeds, 2));
+    expect(totals.subtotal).toBe(230);
+    expect(totals.shipping).toBe(SHIPPING_CENTS);
+    expect(totals.tax).toBe(14);
+    expect(totals.total).toBe(230 + SHIPPING_CENTS + 14);
   });
 
   it("ships free on larger orders", () => {
