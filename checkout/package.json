@@ -1,0 +1,14 @@
+{
+  "name": "checkout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Order summaries for the plant shop, built on ../pricing.",
+  "type": "module",
+  "engines": {
+    "node": "20.9.0"
+  },
+  "scripts": {
+    "build": "node scripts/check-syntax.js",
+    "test": "node --test"
+  }
+}
