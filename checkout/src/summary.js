@@ -9,12 +9,12 @@ import { formatPrice, lineTotal } from "../../pricing/src/money.js";
 export function orderSummary(order) {
   const lines = order.items.map(
     (item) =>
-      `${item.quantity} x ${item.name}: ${formatPrice(lineTotal(item.priceCents, item.quantity))}`
+      `${item.quantity} x ${item.name}: ${formatPrice(lineTotal(item.priceCents, item.quantity), order.currency)}`
   );
   const total = order.items.reduce(
     (sum, item) => sum + lineTotal(item.priceCents, item.quantity),
     0
   );
-  lines.push(`Total: ${formatPrice(total)}`);
+  lines.push(`Total: ${formatPrice(total, order.currency)}`);
   return lines;
 }
