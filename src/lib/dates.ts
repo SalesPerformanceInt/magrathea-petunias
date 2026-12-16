@@ -2,10 +2,14 @@ const display = new Intl.DateTimeFormat("en-US", {
   weekday: "short",
   month: "short",
   day: "numeric",
+  // An order date is a calendar day stored as an ISO date, and new Date()
+  // reads it as midnight UTC, so showing it in another timezone can move it
+  // to the day before. Formatting in UTC keeps the stored calendar day.
+  timeZone: "UTC",
 });
 
 function isWeekend(date: Date): boolean {
-  const day = date.getDay();
+  const day = date.getUTCDay();
   return day === 0 || day === 6;
 }
 
@@ -24,7 +28,7 @@ export function estimateDelivery(orderDate: string, businessDays = 3): string {
   const date = new Date(orderDate);
   let added = 0;
   while (added < businessDays) {
-    date.setDate(date.getDate() + 1);
+    date.setUTCDate(date.getUTCDate() + 1);
     if (!isWeekend(date)) {
       added++;
     }
