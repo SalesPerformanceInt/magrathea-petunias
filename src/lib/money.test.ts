@@ -15,6 +15,11 @@ describe("parsePrice", () => {
     expect(parsePrice("$2.30")).toBe(230);
   });
 
+  test("should round up when value * 100 lands just under the cent, like $0.29", () => {
+    // 0.29 * 100 === 28.999999999999996 in floating point.
+    expect(parsePrice("$0.29")).toBe(29);
+  });
+
   test("should round-trip every catalog price through cents", () => {
     for (const product of CATALOG) {
       expect(formatCents(parsePrice(product.price))).toBe(product.price);
