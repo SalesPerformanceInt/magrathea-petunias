@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { formatCents, parsePrice } from "./money";
+import { CATALOG } from "../data/catalog";
 
 describe("parsePrice", () => {
   it("reads catalog prices into cents", () => {
@@ -13,6 +14,12 @@ describe("parsePrice", () => {
     expect(() => parsePrice("")).toThrow();
     expect(() => parsePrice("abc")).toThrow();
     expect(() => parsePrice("-1")).toThrow();
+  });
+
+  it("round-trips every catalog price to the shop-page string", () => {
+    for (const product of CATALOG) {
+      expect(formatCents(parsePrice(product.price))).toBe(product.price);
+    }
   });
 });
 
