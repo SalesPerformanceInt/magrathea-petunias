@@ -20,6 +20,10 @@ describe("parsePrice", () => {
     expect(parsePrice("$0.29")).toBe(29);
   });
 
+  test("should parse a price with a thousands separator, like $1,299.99", () => {
+    expect(parsePrice("$1,299.99")).toBe(129999);
+  });
+
   test("should round-trip every catalog price through cents", () => {
     for (const product of CATALOG) {
       expect(formatCents(parsePrice(product.price))).toBe(product.price);
