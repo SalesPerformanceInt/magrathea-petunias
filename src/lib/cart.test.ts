@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, test } from "vitest";
 import { addToCart, cartTotals, SHIPPING_CENTS, setQuantity } from "./cart";
+import { parsePrice } from "./money";
 
 const snake = { productId: "house-snake", name: "Snake Plant", unitCents: 2400 };
 const fig = { productId: "house-fiddle", name: "Fiddle Leaf Fig", unitCents: 3800 };
@@ -36,5 +37,11 @@ describe("cartTotals", () => {
     expect(totals.shipping).toBe(0);
     expect(totals.tax).toBe(372);
     expect(totals.itemCount).toBe(2);
+  });
+
+  test("should total the petunia and basil seed packets to their shop page prices", () => {
+    const petunia = { productId: "seed-petunia", name: "Petunia Seed Packet", unitCents: parsePrice("$1.15") }; 
+    const basil = { productId: "seed-basil", name: "Basil Seed Packet", unitCents: parsePrice("$2.30") }; 
+    expect(cartTotals(addToCart(addToCart([], petunia), basil)).subtotal).toBe(345); 
   });
 });
