@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, test } from "vitest";
 import { formatCents, parsePrice } from "./money";
 
 describe("parsePrice", () => {
@@ -13,6 +13,11 @@ describe("parsePrice", () => {
     expect(() => parsePrice("")).toThrow();
     expect(() => parsePrice("abc")).toThrow();
     expect(() => parsePrice("-1")).toThrow();
+  });
+
+  test("should keep the shop page price when parsing $1.15 and $2.30 into cents", () => {
+    expect(parsePrice("$1.15")).toBe(115);
+    expect(parsePrice("$2.30")).toBe(230);
   });
 });
 
