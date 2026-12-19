@@ -5,6 +5,7 @@ export function parsePrice(text: string): Cents {
   if (text.trim() === "" || !Number.isFinite(value) || value < 0) {
     throw new Error(`Invalid price: "${text}"`);
   }
+  // Round to the nearest cent.
   return Math.round(value * 100);
 }
 
