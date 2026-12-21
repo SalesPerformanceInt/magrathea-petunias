@@ -1,8 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, test } from "vitest";
 import { addToCart, cartTotals, SHIPPING_CENTS, setQuantity } from "./cart";
 
 const snake = { productId: "house-snake", name: "Snake Plant", unitCents: 2400 };
 const fig = { productId: "house-fiddle", name: "Fiddle Leaf Fig", unitCents: 3800 };
+const mix = { productId: "sup-mix-10", name: "Potting Mix, 10 qt.", unitCents: 1200 };
 
 describe("cart lines", () => {
   it("merges repeat adds into one line", () => {
@@ -28,6 +29,14 @@ describe("cartTotals", () => {
     expect(totals.shipping).toBe(SHIPPING_CENTS);
     expect(totals.tax).toBe(288);
     expect(totals.total).toBe(4800 + SHIPPING_CENTS + 288);
+  });
+
+  test("should ship free when the subtotal is exactly the free-shipping minimum", () => {
+    const totals = cartTotals(addToCart(addToCart([], fig), mix));
+    expect(totals.subtotal).toBe(5000);
+    expect(totals.shipping).toBe(0);
+    expect(totals.tax).toBe(300);
+    expect(totals.total).toBe(5000 + 300);
   });
 
   it("ships free on larger orders", () => {
