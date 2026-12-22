@@ -39,6 +39,7 @@ export function setQuantity(lines: CartLine[], productId: string, quantity: numb
 export function cartTotals(lines: CartLine[]): CartTotals {
   const subtotal = lines.reduce((sum, line) => sum + line.unitCents * line.quantity, 0);
   const itemCount = lines.reduce((sum, line) => sum + line.quantity, 0);
+  // Shipping is free once the subtotal is over the minimum.
   const shipping = subtotal === 0 || subtotal > FREE_SHIPPING_MIN_CENTS ? 0 : SHIPPING_CENTS;
   const tax = Math.round(subtotal * TAX_RATE);
   return { subtotal, shipping, tax, total: subtotal + shipping + tax, itemCount };
