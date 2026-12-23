@@ -43,6 +43,6 @@ test("TEST1-211: a $50.00 cart of a Fiddle Leaf Fig and potting mix ships free",
 
   await test.step("The cart's total is $53.00 (subtotal plus 6% tax, no shipping)", async () => {
     await totals.scrollIntoViewIfNeeded();
-    await expect(totals.locator("dt", { hasText: "Total" }).locator("+ dd")).toHaveText("$53.00");
+    await expect(totals.locator("dt", { hasText: /^Total$/ }).locator("+ dd")).toHaveText("$53.00");
   });
 });
