@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, test } from "vitest";
+import { CATALOG } from "../data/catalog";
 import { formatCents, parsePrice } from "./money";
 
 describe("parsePrice", () => {
@@ -13,6 +14,16 @@ describe("parsePrice", () => {
     expect(() => parsePrice("")).toThrow();
     expect(() => parsePrice("abc")).toThrow();
     expect(() => parsePrice("-1")).toThrow();
+  });
+
+  test("should keep the shop page price when parsing $1.15 and $2.30 into cents", () => {
+    expect(parsePrice("$1.15")).toBe(115);
+    expect(parsePrice("$2.30")).toBe(230);
+  });
+
+  test("should show every catalog price unchanged after parsing it into cents and formatting it back", () => {
+    const shown = CATALOG.map((product) => [product.id, formatCents(parsePrice(product.price))]);
+    expect(shown).toEqual(CATALOG.map((product) => [product.id, product.price]));
   });
 });
 
