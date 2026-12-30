@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, test } from "vitest";
 import { CATALOG, type Product } from "../data/catalog";
 import { CatalogSearch, matchesQuery } from "./search";
 
@@ -19,6 +19,10 @@ describe("matchesQuery", () => {
 
   it("returns nothing when nothing matches", () => {
     expect(names("cactus")).toEqual([]);
+  });
+
+  test("should find petunias when the query is typed with a capital letter (TEST1-229)", () => {
+    expect(names("Petunia")).toEqual(["Wave Petunia, Purple", "Trailing Petunia, Pink", "Petunia Seed Packet"]);
   });
 });
 
